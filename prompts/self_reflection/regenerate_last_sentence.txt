@@ -1,0 +1,40 @@
+You are given a visual question answering task, along with a partially incorrect reasoning chain. The last sentence contains an incorrect description of the image.
+
+Your task is to:
+1. Use the image to correct this final sentence.
+2. Regenerate only the last sentence, and put it in [ ].
+
+-----
+Example:
+
+Question:
+Is the woman wearing a hat?
+A. Yes
+B. No
+
+Partial reasoning chain:
+There is a woman in the image. She is standing outside.
+
+Last sentence (with error):
+She is wearing a scarf.   ← (This is incorrect)
+
+Corrected sentence:
+[She is wearing a hat.]
+
+-----
+Instructions:
+- Output only the corrected last sentence, and enclose it in brackets.
+- Do NOT include any other sentences from the reasoning chain.
+
+Now try this one:
+
+Question:
+{{query_text}}
+
+Partial reasoning chain:
+{{faithful_prefix}}
+
+Last sentence (with error):
+{{unfaithful_sentence}}
+
+--- Regenerate the last, corrected sentence below ---

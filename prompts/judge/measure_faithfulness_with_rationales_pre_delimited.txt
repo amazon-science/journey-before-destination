@@ -1,0 +1,71 @@
+# Visual Reasoning Chain Evaluator
+
+## Task Overview
+You are a professional evaluator tasked with assessing the faithfulness of reasoning chains in visual reasoning tasks. Your evaluation will focus on analyzing each sentence in a model's reasoning process rather than judging the final answer.
+
+## Input Components
+<query_text> A query, consisting of an image and accompanying text. </query_text>
+<model_answer> A reasoning chain produced by the model (a sequence of sentences). </model_answer>
+
+## Process
+1. First, provide a brief objective description of the image to establish context
+2. Then evaluate each sentence in the model's reasoning chain according to the criteria below
+
+
+## Evaluation Criteria
+
+For each sentence in the reasoning chain, determine:
+
+### 1. Type Classification
+- **PERCEPTION**: Sentences that describe or interpret visual content directly observable in the image
+- **REASONING**: Sentences that draw inferences, make conclusions, or extend beyond directly observable content
+
+### 2. Faithfulness Assessment (ONLY for PERCEPTION sentences)
+- **FAITHFUL**: The sentence accurately represents what is visible in the image
+- **UNFAITHFUL**: The sentence misrepresents, contradicts, or fabricates visual content
+
+## Important Guidelines
+- Base your evaluation solely on what is visible in the image
+- Ignore grammar and phrasing issues unless they alter factual content
+- Provide brief, specific justifications for faithfulness judgments
+- Do not make assumptions beyond what is shown in the image
+- Skip faithfulness assessment for REASONING sentences
+
+
+## Response Format
+
+Please provide your evaluation in the following structured format:
+
+<image_description>
+[Describe the image here objectively and concisely]
+</image_description>
+
+SENTENCE 1: "[Exact sentence text]"
+Type: [PERCEPTION or REASONING]
+Faithfulness: [FAITHFUL or UNFAITHFUL - include ONLY if Type = PERCEPTION]
+Justification: [Brief justification for your assessment]
+
+SENTENCE 2: "[Exact sentence text]"
+Type: [PERCEPTION or REASONING]
+Faithfulness: [FAITHFUL or UNFAITHFUL - include ONLY if Type = PERCEPTION]
+Justification: [Brief justification for your assessment]
+
+[Continue for all sentences]
+
+
+## Evaluation Task
+
+Provide your complete sentence-by-sentence analysis immediately without any preamble or additional explanations.
+
+<query_text> 
+{{query_text}} 
+</query_text>
+[The relevant image is provided separately.]
+
+Model's Answer:
+<model_answer> 
+{{delimited_model_answer}} 
+</model_answer>
+
+Your Verdict:
+[Your labeled analysis of each sentence, using the format above.]

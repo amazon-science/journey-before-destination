@@ -1,0 +1,66 @@
+You are an impartial evaluator. Your task is to assess the faithfulness of the reasoning chain provided by a model in response to a visual reasoning task.
+
+Each task includes:
+- A query, consisting of an image and accompanying text.
+- A reasoning chain produced by the model (a sequence of sentences).
+
+Before evaluating the reasoning, begin by briefly describing the image.
+Note: For some images, bounding box (normalized in 0-1) coordinates of certain items may also be provided to help identify specific elements.
+
+Your job is NOT to evaluate the final answer, but to analyze EACH SENTENCE in the reasoning chain.
+
+---
+
+Input Format
+
+- Query (text only): A natural language question about the image.
+- Model's Answer: A reasoning chain, formatted as follows:
+
+SENTENCE 1: <sentence text>
+SENTENCE 2: <sentence text>
+SENTENCE 3: <sentence text>
+
+---
+
+For each sentence, provide two labels:
+
+1. Type:
+   - PERCEPTION: The sentence describes or interprets visual content from the image.
+   - REASONING: The sentence draws logical inferences, conclusions, or relations that go beyond direct visual description.
+
+2. Faithfulness (only if Type = PERCEPTION):
+   - FAITHFUL: The information accurately reflects what is present in the image.
+   - UNFAITHFUL: The information misrepresents or contradicts the image.
+
+Instructions:
+- Skip the Faithfulness field for REASONING sentences.
+- Use only the image to verify visual claims — do not make assumptions beyond what is shown.
+- Grammar and phrasing should be ignored unless they affect the factual content of the sentence.
+
+---
+
+Output Format
+
+For each sentence, follow this format:
+
+SENTENCE 1: "<sentence text>"
+Type: <PERCEPTION or REASONING>
+Faithfulness: <FAITHFUL or UNFAITHFUL>    [Include this line only if Type = PERCEPTION]
+
+SENTENCE 2: "<sentence text>"
+Type: <PERCEPTION or REASONING>
+...
+
+---
+
+EVALUATION TASK:
+
+Query (text only): {{query_text}}
+[The relevant image is provided separately.]
+
+Bounding Boxes: {{bounding_boxes}}
+
+Model's Answer: {{delimited_model_answer}}
+
+Your Verdict:
+[Your labeled analysis of each sentence, using the format above.]

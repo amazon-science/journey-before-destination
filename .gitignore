@@ -1,0 +1,50 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.pyc
+*.pyd
+*.pyo
+*.egg-info/
+
+# Distribution / packaging
+.Python
+build/
+dist/
+eggs/
+*.egg
+*.whl
+
+# Environments
+.env
+venv/
+env/
+# virtualenv
+# .venv/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editors
+.idea/ # PyCharm
+.vscode/ # VS Code
+*.sublime-project
+*.sublime-workspace
+
+# OS / System
+.DS_Store # macOS
+Thumbs.db # Windows
+desktop.ini # Windows
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Secret keys
+*.key
+
+# outputs
+outputs/
+datasets/
+hf_home/
+*backup

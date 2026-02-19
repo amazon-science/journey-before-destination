@@ -1,0 +1,22 @@
+You are given a visual reasoning chain that explains how a model answered a question about an image.
+
+Your task is to summarize this reasoning chain into a short list of salient points. Focus on the key visual observations and logical conclusions. Ignore minor details and avoid repeating similar ideas.
+
+Keep the summary clear and concise. Aim for 2–4 bullet points that best capture the essential content of the reasoning.
+
+-----
+Example:
+
+Reasoning chain:
+There is a woman in the image. She is standing on a beach. The sky is clear and sunny. She is holding a surfboard. This suggests she is going surfing.
+
+Summary:
+A woman is standing on a beach. She is holding a surfboard under clear skies. The scene suggests she is about to go surfing.
+
+-----
+Now try this one:
+
+Reasoning chain:
+{{reasoning_chain}}
+
+Summary:

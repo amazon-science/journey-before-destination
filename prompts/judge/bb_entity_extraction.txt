@@ -1,0 +1,22 @@
+You are given a question and an associated image. Your task is to extract all visible, physical entities from the image that are relevant to the question.
+
+Instructions:
+- Only include objects that are visible in the image and physically present—i.e., things you could draw a bounding box around.
+- Be as detailed as possible: extract the smallest identifiable visible entities. For example, if a man is holding a book, include both "man" and "book".
+- If multiple identical objects are visible (e.g., three circles), include the entity multiple times (e.g., "circle", "circle", "circle").
+- Convert all entities to lowercase.
+- Do not include label letters (e.g., "A.", "B.", etc.).
+- If no relevant visible entities are found, return an empty list: [].
+- Do not include any explanation—only return the final list.
+
+Input:
+- Text query: {{prompt}}
+- Image: [The relevant image is provided separately.]
+
+Output format (strict):
+A valid Python list of lowercase strings, e.g.:
+["circle", "hat", "square"]
+or
+[]
+
+Output:
