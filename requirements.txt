@@ -75,7 +75,7 @@ pytz==2025.2
 PyYAML==6.0.3
 qwen-vl-utils==0.0.14
 regex==2026.1.15
-requests==2.32.5
+requests==2.33.0
 s3transfer==0.16.0
 safetensors==0.7.0
 sentencepiece==0.2.1
